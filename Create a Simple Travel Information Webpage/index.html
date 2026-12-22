@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Purpose: This webpage provides travel information and highlights top attractions in Spiti Valley, Himachal Pradesh. -->
+    <title>Travel Information - Spiti Valley</title>
+    <style>
+        :root {
+            --flag-blue: #1d4ed8;
+            --flag-white: #f8fafc;
+            --flag-red: #dc2626;
+            --flag-green: #15803d;
+            --flag-yellow: #eab308;
+            --bg-page: #f4f6fb;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #eef2ff 0%, #f8fafc 45%, #fffbeb 100%);
+            color: var(--text-main);
+            line-height: 1.75;
+        }
+
+        /* Sticky 5-Color Tibetan Prayer Flag Ribbon */
+        .prayer-ribbon {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            height: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+        .prayer-ribbon span:nth-child(1) { background: var(--flag-blue); }
+        .prayer-ribbon span:nth-child(2) { background: var(--flag-white); }
+        .prayer-ribbon span:nth-child(3) { background: var(--flag-red); }
+        .prayer-ribbon span:nth-child(4) { background: var(--flag-green); }
+        .prayer-ribbon span:nth-child(5) { background: var(--flag-yellow); }
+
+        /* Hero Banner */
+        header.hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 38%, #9d174d 72%, #ea580c 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 4.5rem 1.5rem 6.5rem;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #fef3c7;
+            margin-bottom: 1.6rem;
+        }
+
+        .badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 0.45rem 1rem;
+            border-radius: 999px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .hero-svg {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 115px;
+            display: block;
+            z-index: 1;
+        }
+
+        /* Main Container */
+        main.container {
+            max-width: 1020px;
+            margin: -2.2rem auto 3rem;
+            padding: 0 1.25rem;
+            position: relative;
+            z-index: 3;
+        }
+
+        section.panel {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 14px 35px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+        }
+
+        h2 {
+            font-size: 1.85rem;
+            color: #1e3a8a;
+            margin-bottom: 1rem;
+            display: inline-block;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            display: block;
+            width: 60%;
+            height: 4px;
+            margin-top: 4px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, var(--flag-blue), var(--flag-red), var(--flag-yellow));
+        }
+
+        h3 {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        p {
+            margin-bottom: 1.15rem;
+            font-size: 1.03rem;
+        }
+
+        mark {
+            background: linear-gradient(120deg, #fef08a 0%, #fde047 100%);
+            color: #713f12;
+            padding: 0.1rem 0.45rem;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        u {
+            text-decoration-color: #dc2626;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+        }
+
+        /* Prayer-Flag Gradient Horizontal Rule */
+        hr {
+            border: none;
+            height: 4px;
+            margin: 2.2rem 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg,
+                var(--flag-blue) 0%,
+                #38bdf8 25%,
+                var(--flag-red) 50%,
+                var(--flag-green) 75%,
+                var(--flag-yellow) 100%);
+            opacity: 0.85;
+        }
+
+        /* Attractions Unordered List Styled as Colorful Cards */
+        ul.attractions {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
+            gap: 1.4rem;
+            margin-top: 0.5rem;
+        }
+
+        ul.attractions li {
+            border-radius: 18px;
+            padding: 1.6rem 1.4rem;
+            color: #1e293b;
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
+            border-top: 6px solid transparent;
+            box-shadow: 0 8px 22px rgba(15, 23, 42, 0.07);
+        }
+
+        ul.attractions li:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 34px rgba(15, 23, 42, 0.14);
+        }
+
+        .card-key {
+            background: linear-gradient(160deg, #fff1f2 0%, #fffbeb 100%);
+            border-top-color: #dc2626 !important;
+        }
+
+        .card-chandratal {
+            background: linear-gradient(160deg, #ecfeff 0%, #eff6ff 100%);
+            border-top-color: #0284c7 !important;
+        }
+
+        .card-langza {
+            background: linear-gradient(160deg, #ecfdf5 0%, #fefce8 100%);
+            border-top-color: #15803d !important;
+        }
+
+        .icon-wrap {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .card-key .icon-wrap { background: linear-gradient(135deg, #b91c1c, #f59e0b); }
+        .card-chandratal .icon-wrap { background: linear-gradient(135deg, #0369a1, #06b6d4); }
+        .card-langza .icon-wrap { background: linear-gradient(135deg, #15803d, #eab308); }
+
+        .card-title {
+            display: block;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        /* Footer Travel Tip */
+        footer.travel-tip {
+            margin-top: 1.5rem;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+            border-radius: 16px;
+            padding: 1.5rem 1.75rem;
+            text-align: center;
+        }
+
+        footer.travel-tip strong {
+            color: #fde047;
+        }
+
+        footer.travel-tip a {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        footer.travel-tip a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            section.panel {
+                padding: 1.5rem 1.2rem;
+            }
+            header.hero {
+                padding: 3.5rem 1rem 5.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Five-Color Tibetan Prayer Flag Ribbon -->
+    <div class="prayer-ribbon" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Spiti Valley</h1>
+            <p class="hero-subtitle"><em>"The Middle Land" between Tibet and India</em></p>
+            <div class="badges">
+                <span class="badge">Himachal Pradesh, India</span>
+                <span class="badge">Altitude: ~12,500 ft</span>
+                <span class="badge">Best Time: May &ndash; October</span>
+            </div>
+        </div>
+
+        <!-- Decorative Mountain & Prayer Flag Silhouette -->
+        <svg class="hero-svg" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0,120 L0,75 L180,30 L340,78 L540,18 L730,72 L960,25 L1180,76 L1330,38 L1440,65 L1440,120 Z" fill="rgba(255,255,255,0.18)" />
+            <path d="M0,120 L0,92 L220,48 L430,96 L680,40 L920,90 L1140,46 L1440,88 L1440,120 Z" fill="#f4f6fb" />
+        </svg>
+    </header>
+
+    <main class="container">
+        <section class="panel">
+
+            <!-- About Section -->
+            <h2>About Spiti Valley</h2>
+            <p>
+                <strong>Spiti Valley</strong> is a breathtaking high-altitude cold desert mountain valley located in the northeastern part of
+                <mark>Himachal Pradesh, India</mark>. Surrounded by towering snow-capped peaks of the Himalayas, Spiti is famous for its
+                dramatic barren landscapes, crystal-clear blue skies, and serene mountain atmosphere.<br>
+                It is an ideal destination for travelers seeking peace, natural beauty, and thrilling road trips.
+            </p>
+
+            <p>
+                Rich in <u>Tibetan Buddhist culture</u>, the valley is home to centuries-old monasteries perched on steep hilltops,
+                colorful prayer flags fluttering in the mountain breeze, and warm, welcoming local villages. Because of its remote location
+                and high elevation, the best time to visit Spiti Valley is typically between <strong>May and October</strong>.<br>
+                <i>Note: Visitors should take time to acclimatize to the high altitude.</i>
+            </p>
+
+            <hr>
+
+            <!-- Places to Visit Section -->
+            <h2>Top Places to Visit</h2>
+            <h3>Must-See Attractions in Spiti</h3>
+            <ul class="attractions">
+                <li class="card-key">
+                    <div class="icon-wrap" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V9l7-5 7 5v12"/>
+                            <path d="M9 21v-6h6v6"/>
+                        </svg>
+                    </div>
+                    <strong class="card-title">Key Monastery (Ki Gompa)</strong>
+                    A thousand-year-old Tibetan Buddhist monastery perched dramatically on a hilltop overlooking the Spiti River.
+                </li>
+                <li class="card-chandratal">
+                    <div class="icon-wrap" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                        </svg>
+                    </div>
+                    <strong class="card-title">Chandratal Lake</strong>
+                    Known as the <em>"Moon Lake"</em>, this stunning crescent-shaped alpine lake is famous for its changing shades of blue and camping views.
+                </li>
+                <li class="card-langza">
+                    <div class="icon-wrap" aria-hidden="true">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 20l6-12 4 7 3-4 5 9H3z"/>
+                        </svg>
+                    </div>
+                    <strong class="card-title">Langza Village</strong>
+                    A scenic high-altitude village famous for its giant golden Buddha statue, ancient marine fossils, and views of Mount Chau Chau Kang Nilda.
+                </li>
+            </ul>
+
+            <hr>
+
+            <!-- Footer / Quick Travel Tip -->
+            <footer class="travel-tip">
+                <p style="margin-bottom: 0;">
+                    <small>
+                        <strong>Travel Tip:</strong> Pack warm layers even in summer, as temperatures drop sharply at night.<br>
+                        Safe travels and enjoy exploring Spiti Valley! &bull; Created by
+                        <a href="https://github.com/anubhavchand" target="_blank" rel="noopener noreferrer">Anubhav Chand</a>
+                    </small>
+                </p>
+            </footer>
+
+        </section>
+    </main>
+
+</body>
+</html>

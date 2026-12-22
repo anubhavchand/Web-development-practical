@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CS 204: Modern Web Development | Horizon College</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================
+       1. Base Styles: Colors, Fonts & Background
+       ========================================= */
+    :root {
+      --primary-dark: #0f172a;
+      --primary-blue: #1d4ed8;
+      --accent-blue: #2563eb;
+      --accent-sky: #38bdf8;
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-hover: #f8fafc;
+      --border-light: #cbd5e1;
+      --border-subtle: #e2e8f0;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --text-light: #cbd5e1;
+      --badge-bg: #dbeafe;
+      --badge-text: #1e40af;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text-main);
+      background-color: var(--bg-page);
+      background-image: radial-gradient(circle at top right, #e0f2fe 0%, transparent 45%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* =========================================
+       2. Header & Navigation (Flexbox)
+       ========================================= */
+    .site-header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-bottom: 4px solid var(--accent-sky);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+
+    .header-container {
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-top: 2px;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .main-nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+    }
+
+    /* Hover pseudo-class for navigation links */
+    .main-nav a:hover {
+      background-color: var(--accent-sky);
+      color: var(--primary-dark);
+      border-color: var(--accent-sky);
+      transform: translateY(-2px);
+    }
+
+    /* =========================================
+       3. Course Hero Banner
+       ========================================= */
+    .course-banner {
+      max-width: 1140px;
+      width: 95%;
+      margin: 32px auto 12px;
+      padding: 32px 36px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-left: 6px solid var(--primary-blue);
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .course-badge {
+      display: inline-block;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.01em;
+    }
+
+    .course-banner h2 {
+      font-size: 1.95rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .course-banner p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 780px;
+    }
+
+    /* =========================================
+       4. Course Sections Layout (CSS Grid)
+       ========================================= */
+    .course-container {
+      max-width: 1140px;
+      width: 95%;
+      margin: 24px auto 52px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      flex: 1;
+    }
+
+    /* Explicit Borders, Margins, Padding & Widths */
+    .course-section {
+      width: 100%;
+      margin: 0;
+      padding: 26px;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--border-light);
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease,
+                  box-shadow 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Hover pseudo-class for Course Sections */
+    .course-section:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-blue);
+      background-color: var(--bg-hover);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.14);
+    }
+
+    .section-content {
+      margin-bottom: 22px;
+    }
+
+    .course-section h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .course-section p {
+      color: #334155;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+    }
+
+    .course-section ul {
+      margin-left: 18px;
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    .course-section li {
+      margin-bottom: 8px;
+    }
+
+    .course-section li strong {
+      color: var(--primary-dark);
+    }
+
+    /* Action Links / Buttons inside Course Sections */
+    .course-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      align-self: flex-start;
+      text-decoration: none;
+      color: #ffffff;
+      background-color: var(--primary-blue);
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    /* Hover pseudo-class for Course Links */
+    .course-link:hover {
+      background-color: var(--primary-dark);
+      transform: translateX(4px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+    }
+
+    /* =========================================
+       5. Footer
+       ========================================= */
+    .site-footer {
+      text-align: center;
+      padding: 22px 20px;
+      background-color: var(--primary-dark);
+      color: var(--text-light);
+      font-size: 0.9rem;
+      border-top: 3px solid var(--primary-blue);
+    }
+
+    /* =========================================
+       6. Interactive Modals
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-box {
+      background-color: var(--bg-surface);
+      width: 100%;
+      max-width: 520px;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 20px 40px rgba(15, 23, 42, 0.25);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+      color: #ffffff;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .modal-body {
+      padding: 24px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .modal-body p {
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+
+    .modal-list {
+      list-style: none;
+      margin-bottom: 16px;
+    }
+
+    .modal-list li {
+      padding: 10px 14px;
+      background-color: var(--bg-hover);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--primary-dark);
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .status-banner {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background-color: var(--success-bg);
+      color: var(--success-text);
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 12px;
+    }
+
+    .status-banner.show {
+      display: block;
+    }
+
+    .modal-footer {
+      padding: 14px 24px;
+      background-color: var(--bg-hover);
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-secondary {
+      padding: 9px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-light);
+      background-color: #ffffff;
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--border-subtle);
+    }
+
+    /* =========================================
+       7. Media Queries for Tablet & Mobile
+       ========================================= */
+
+    /* Tablet Breakpoint: 2-column Grid */
+    @media (max-width: 960px) {
+      .course-container {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* Mobile Breakpoint: Single-column Grid & Stacked Nav */
+    @media (max-width: 768px) {
+      .site-header {
+        padding: 18px 16px;
+      }
+
+      .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .main-nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .main-nav a {
+        padding: 8px 12px;
+        font-size: 0.88rem;
+      }
+
+      .course-banner {
+        width: 92%;
+        margin: 22px auto 12px;
+        padding: 22px 20px;
+      }
+
+      .course-banner h2 {
+        font-size: 1.45rem;
+      }
+
+      .course-container {
+        width: 92%;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin: 16px auto 36px;
+      }
+
+      .course-section {
+        padding: 20px;
+      }
+
+      .course-link {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Page Header & Flexbox Navigation -->
+  <header class="site-header">
+    <div class="header-container">
+      <div class="brand">
+        <h1>Horizon College</h1>
+        <p class="subtitle">Department of Computer Science</p>
+      </div>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="#schedule">Schedule</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Course Hero Banner -->
+  <section class="course-banner" aria-labelledby="course-title">
+    <span class="course-badge">CS 204 &bull; 4 Credits &bull; Fall Semester</span>
+    <h2 id="course-title">Modern Web Development &amp; Responsive Design</h2>
+    <p>
+      Build accessible, standards-compliant, and mobile-friendly websites using modern HTML5,
+      CSS3 layout systems, and responsive design principles tailored for every screen size.
+    </p>
+  </section>
+
+  <!-- Main Content: Three Course Information Sections (CSS Grid) -->
+  <main class="course-container">
+
+    <!-- Section 1: Course Overview -->
+    <section id="overview" class="course-section">
+      <div class="section-content">
+        <h3>1. Course Overview</h3>
+        <p>
+          This course introduces students to the core technologies behind the modern web.
+          You will learn how to structure semantic documents, style interfaces cleanly,
+          and build adaptive layouts for desktops, tablets, and smartphones.
+        </p>
+        <ul>
+          <li><strong>Level:</strong> Undergraduate (Sophomore / Junior)</li>
+          <li><strong>Prerequisites:</strong> CS 101 – Intro to Programming</li>
+          <li><strong>Format:</strong> Lectures + Hands-on Lab Sessions</li>
+        </ul>
+      </div>
+      <button type="button" class="course-link" data-modal="modal-prerequisites">
+        View Prerequisites &rarr;
+      </button>
+    </section>
+
+    <!-- Section 2: Curriculum & Modules -->
+    <section id="curriculum" class="course-section">
+      <div class="section-content">
+        <h3>2. Curriculum &amp; Modules</h3>
+        <p>
+          Over 14 weeks, students progress from foundational semantic markup to complete
+          responsive web projects reviewed in weekly studio critiques.
+        </p>
+        <ul>
+          <li><strong>Weeks 1–4:</strong> Semantic HTML5 &amp; Accessibility</li>
+          <li><strong>Weeks 5–9:</strong> External CSS, Box Model, Flexbox &amp; Grid</li>
+          <li><strong>Weeks 10–14:</strong> Media Queries, Animations &amp; Capstone Project</li>
+        </ul>
+      </div>
+      <button type="button" class="course-link" data-modal="modal-syllabus">
+        View Syllabus &rarr;
+      </button>
+    </section>
+
+    <!-- Section 3: Schedule & Instructor -->
+    <section id="schedule" class="course-section">
+      <div class="section-content">
+        <h3>3. Schedule &amp; Instructor</h3>
+        <p>
+          Classes combine interactive live coding demonstrations with dedicated lab hours
+          for one-on-one feedback on assignments and capstone milestones.
+        </p>
+        <ul>
+          <li><strong>Instructor:</strong> Prof. Elena Vance, Ph.D.</li>
+          <li><strong>Timings:</strong> Mon &amp; Wed, 10:00 AM – 11:30 AM</li>
+          <li><strong>Location:</strong> Innovation Hall, Room 305</li>
+        </ul>
+      </div>
+      <button type="button" class="course-link" data-modal="modal-register">
+        Register for Course &rarr;
+      </button>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Horizon College &bull; Department of Computer Science &bull; CS 204</p>
+  </footer>
+
+  <!-- =========================================
+       Interactive Modal 1: Prerequisites
+       ========================================= -->
+  <div id="modal-prerequisites" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="prereq-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4 id="prereq-title">CS 204 Prerequisites</h4>
+        <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Before enrolling in CS 204, students should meet the following academic requirements:</p>
+        <ul class="modal-list">
+          <li><strong>CS 101 – Intro to Programming:</strong> Minimum grade of C or higher (or equivalent placement credit).</li>
+          <li><strong>Basic File &amp; Browser Literacy:</strong> Comfort working with code editors and browser developer tools.</li>
+          <li><strong>Recommended:</strong> Familiarity with basic visual design or UI wireframing is helpful but not required.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary modal-dismiss">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       Interactive Modal 2: Syllabus
+       ========================================= -->
+  <div id="modal-syllabus" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="syllabus-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4 id="syllabus-title">CS 204 Course Syllabus</h4>
+        <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Grading breakdown and weekly milestones for the 14-week Fall Semester:</p>
+        <ul class="modal-list">
+          <li><strong>Weeks 1–4 (20%):</strong> Semantic HTML5, ARIA roles, and accessible document structure.</li>
+          <li><strong>Weeks 5–9 (35%):</strong> External CSS, Box Model, Flexbox navigation, CSS Grid systems, and hover states.</li>
+          <li><strong>Weeks 10–14 (45%):</strong> Responsive Media Queries, CSS transitions, and final Capstone Portfolio.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-secondary modal-dismiss">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       Interactive Modal 3: Register for Course
+       ========================================= -->
+  <div id="modal-register" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="register-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h4 id="register-title">Register for CS 204</h4>
+        <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="registration-form">
+        <div class="modal-body">
+          <p>Reserve your seat for Fall Semester (Mon &amp; Wed, 10:00 AM – 11:30 AM).</p>
+          <div class="form-group">
+            <label for="student-name">Full Name</label>
+            <input type="text" id="student-name" placeholder="e.g., Alex Rivera" required>
+          </div>
+          <div class="form-group">
+            <label for="student-id">Student ID</label>
+            <input type="text" id="student-id" placeholder="e.g., HC-2026-4812" required>
+          </div>
+          <div class="form-group">
+            <label for="lab-section">Preferred Lab Section</label>
+            <select id="lab-section" required>
+              <option value="Lab A (Thu 1:00 PM)">Lab A — Thursday, 1:00 PM – 2:30 PM</option>
+              <option value="Lab B (Fri 10:00 AM)">Lab B — Friday, 10:00 AM – 11:30 AM</option>
+            </select>
+          </div>
+          <div id="register-status" class="status-banner" role="status"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary modal-dismiss">Cancel</button>
+          <button type="submit" class="course-link">Confirm Enrollment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lightweight Modal & Form Interaction Script -->
+  <script>
+    (function () {
+      const openButtons = document.querySelectorAll("[data-modal]");
+      const overlays = document.querySelectorAll(".modal-overlay");
+      const registerForm = document.getElementById("registration-form");
+      const registerStatus = document.getElementById("register-status");
+
+      function closeAllModals() {
+        overlays.forEach((overlay) => overlay.classList.remove("active"));
+      }
+
+      // Open specific modal when an action button is clicked
+      openButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const modalId = btn.getAttribute("data-modal");
+          const targetModal = document.getElementById(modalId);
+          if (targetModal) {
+            if (modalId === "modal-register") {
+              registerStatus.classList.remove("show");
+              registerStatus.textContent = "";
+            }
+            targetModal.classList.add("active");
+          }
+        });
+      });
+
+      // Close modal via close icon, dismiss button, or backdrop click
+      overlays.forEach((overlay) => {
+        overlay.addEventListener("click", (event) => {
+          if (
+            event.target === overlay ||
+            event.target.classList.contains("modal-close") ||
+            event.target.classList.contains("modal-dismiss")
+          ) {
+            closeAllModals();
+          }
+        });
+      });
+
+      // Close modal on Escape key
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          closeAllModals();
+        }
+      });
+
+      // Handle course registration form submission
+      if (registerForm) {
+        registerForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const name = document.getElementById("student-name").value.trim();
+          const lab = document.getElementById("lab-section").value;
+          registerStatus.textContent = `Enrollment confirmed for ${name} (${lab}). See you in Innovation Hall, Room 305!`;
+          registerStatus.classList.add("show");
+          registerForm.reset();
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

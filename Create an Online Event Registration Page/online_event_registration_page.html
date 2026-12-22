@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechNova 2026 — Online Event Registration</title>
+    <!-- Load Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-800">
+
+    <!-- Main Container -->
+    <main class="flex-grow w-full max-w-3xl mx-auto px-4 py-8 sm:py-12">
+
+        <!-- Event Header Banner -->
+        <header class="bg-gradient-to-br from-indigo-700 via-indigo-600 to-violet-700 text-white rounded-2xl shadow-lg p-6 sm:p-10 mb-8 relative overflow-hidden">
+            <!-- Subtle decorative shapes -->
+            <div class="absolute -top-12 -right-12 w-48 h-48 bg-white/10 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+            <div class="absolute -bottom-16 -left-10 w-56 h-56 bg-violet-400/20 rounded-full blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative z-10">
+                <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-sm border border-white/20 text-indigo-50 text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full mb-4">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    Registrations Open
+                </div>
+
+                <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-3">
+                    TechNova 2026: Annual College Tech &amp; Cultural Fest
+                </h1>
+
+                <p class="text-indigo-100 text-sm sm:text-base leading-relaxed max-w-2xl mb-6">
+                    Join innovators, builders, designers, and performers from across the region for three days of high-energy hackathons, robotics battles, design sprints, and cultural showcases. Reserve your spot today!
+                </p>
+
+                <!-- Event Metadata Badges -->
+                <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-medium">
+                    <div class="inline-flex items-center gap-2 bg-indigo-900/40 border border-white/15 px-3.5 py-2 rounded-xl">
+                        <svg class="w-4 h-4 text-indigo-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span>March 14 – 16, 2026</span>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-indigo-900/40 border border-white/15 px-3.5 py-2 rounded-xl">
+                        <svg class="w-4 h-4 text-indigo-200 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>Main Auditorium &amp; Innovation Block</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Registration Form Card -->
+        <section id="registrationSection" class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 transition-all">
+            <div class="border-b border-slate-100 pb-5 mb-6">
+                <h2 class="text-xl font-bold text-slate-900">Participant Registration</h2>
+                <p class="text-sm text-slate-500 mt-1">All fields marked with <span class="text-rose-600 font-semibold">*</span> are required.</p>
+            </div>
+
+            <!-- Custom Form Feedback Banner (Hidden by default) -->
+            <div id="formAlert" class="hidden mb-6 rounded-xl border p-4 text-sm flex items-start gap-3" role="alert" aria-live="polite">
+                <svg id="formAlertIcon" class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"></svg>
+                <div id="formAlertText"></div>
+            </div>
+
+            <form id="registrationForm" class="space-y-7" novalidate>
+                <!-- Section 1: Participant Details -->
+                <div>
+                    <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-600 mb-4">1. Participant Details</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+                        <!-- Participant Full Name -->
+                        <div>
+                            <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Participant Full Name <span class="text-rose-600">*</span>
+                            </label>
+                            <input
+                                type="text"
+                                id="fullName"
+                                name="fullName"
+                                placeholder="e.g., Aarav Sharma"
+                                autocomplete="name"
+                                minlength="2"
+                                required
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                            >
+                            <p id="fullNameError" class="hidden mt-1.5 text-xs text-rose-600 font-medium"></p>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div>
+                            <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Email Address <span class="text-rose-600">*</span>
+                            </label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="e.g., aarav.sharma@college.edu"
+                                autocomplete="email"
+                                required
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                            >
+                            <p id="emailError" class="hidden mt-1.5 text-xs text-rose-600 font-medium"></p>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Phone Number <span class="text-rose-600">*</span>
+                            </label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="e.g., +91 9876543210 or 9876543210"
+                                autocomplete="tel"
+                                pattern="^(\+?\d{1,3}[\s-]?)?\d{10}$"
+                                title="Enter a valid 10-digit phone number (optional country code, e.g., +91 9876543210)"
+                                required
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                            >
+                            <p id="phoneError" class="hidden mt-1.5 text-xs text-rose-600 font-medium"></p>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div>
+                            <label for="dob" class="block text-sm font-medium text-slate-700 mb-1.5">
+                                Date of Birth <span class="text-rose-600">*</span>
+                            </label>
+                            <input
+                                type="date"
+                                id="dob"
+                                name="dob"
+                                min="1950-01-01"
+                                max="2012-12-31"
+                                required
+                                class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm text-slate-900 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-500/15"
+                            >
+                            <p id="dobError" class="hidden mt-1.5 text-xs text-rose-600 font-medium"></p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Section 2: Event Category Selection (Radio Buttons) -->
+                <fieldset class="pt-2">
+                    <legend class="text-sm font-semibold uppercase tracking-wider text-indigo-600 mb-1">
+                        2. Select Event Category <span class="text-rose-600">*</span>
+                    </legend>
+                    <p class="text-xs text-slate-500 mb-4">Choose the primary track you wish to compete in.</p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" role="radiogroup" aria-label="Event Category">
+
+                        <!-- Category 1: Coding & Hackathon -->
+                        <label for="cat-coding" class="relative flex cursor-pointer rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/30 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/60 has-[:checked]:ring-2 has-[:checked]:ring-indigo-600/20 focus-within:ring-4 focus-within:ring-indigo-500/20">
+                            <input
+                                type="radio"
+                                id="cat-coding"
+                                name="eventCategory"
+                                value="Coding & Hackathon"
+                                required
+                                class="mt-1 h-4 w-4 text-indigo-600 border-slate-300 focus:ring-indigo-600 shrink-0"
+                            >
+                            <span class="ml-3 flex flex-col">
+                                <span class="text-sm font-semibold text-slate-900">Coding &amp; Hackathon</span>
+                                <span class="text-xs text-slate-500 mt-0.5">24-hour build sprint, algorithms &amp; AI challenges.</span>
+                            </span>
+                        </label>
+
+                        <!-- Category 2: Robotics & Hardware -->
+                        <label for="cat-robotics" class="relative flex cursor-pointer rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/30 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/60 has-[:checked]:ring-2 has-[:checked]:ring-indigo-600/20 focus-within:ring-4 focus-within:ring-indigo-500/20">
+                            <input
+                                type="radio"
+                                id="cat-robotics"
+                                name="eventCategory"
+                                value="Robotics & Hardware"
+                                required
+                                class="mt-1 h-4 w-4 text-indigo-600 border-slate-300 focus:ring-indigo-600 shrink-0"
+                            >
+                            <span class="ml-3 flex flex-col">
+                                <span class="text-sm font-semibold text-slate-900">Robotics &amp; Hardware</span>
+                                <span class="text-xs text-slate-500 mt-0.5">Robo-wars, autonomous line-followers &amp; IoT prototypes.</span>
+                            </span>
+                        </label>
+
+                        <!-- Category 3: UI/UX Design Challenge -->
+                        <label for="cat-design" class="relative flex cursor-pointer rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/30 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/60 has-[:checked]:ring-2 has-[:checked]:ring-indigo-600/20 focus-within:ring-4 focus-within:ring-indigo-500/20">
+                            <input
+                                type="radio"
+                                id="cat-design"
+                                name="eventCategory"
+                                value="UI/UX Design Challenge"
+                                required
+                                class="mt-1 h-4 w-4 text-indigo-600 border-slate-300 focus:ring-indigo-600 shrink-0"
+                            >
+                            <span class="ml-3 flex flex-col">
+                                <span class="text-sm font-semibold text-slate-900">UI/UX Design Challenge</span>
+                                <span class="text-xs text-slate-500 mt-0.5">Product design sprints, wireframing &amp; prototyping.</span>
+                            </span>
+                        </label>
+
+                        <!-- Category 4: Cultural & Debate -->
+                        <label for="cat-cultural" class="relative flex cursor-pointer rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-300 hover:bg-indigo-50/30 has-[:checked]:border-indigo-600 has-[:checked]:bg-indigo-50/60 has-[:checked]:ring-2 has-[:checked]:ring-indigo-600/20 focus-within:ring-4 focus-within:ring-indigo-500/20">
+                            <input
+                                type="radio"
+                                id="cat-cultural"
+                                name="eventCategory"
+                                value="Cultural & Debate"
+                                required
+                                class="mt-1 h-4 w-4 text-indigo-600 border-slate-300 focus:ring-indigo-600 shrink-0"
+                            >
+                            <span class="ml-3 flex flex-col">
+                                <span class="text-sm font-semibold text-slate-900">Cultural &amp; Debate</span>
+                                <span class="text-xs text-slate-500 mt-0.5">Parliamentary debate, battle of bands &amp; stage arts.</span>
+                            </span>
+                        </label>
+
+                    </div>
+                    <p id="categoryError" class="hidden mt-2 text-xs text-rose-600 font-medium"></p>
+                </fieldset>
+
+                <!-- Section 3: Terms & Conditions -->
+                <div class="pt-2 border-t border-slate-100">
+                    <div class="flex items-start gap-3">
+                        <input
+                            type="checkbox"
+                            id="termsCheckbox"
+                            name="terms"
+                            required
+                            class="mt-1 h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600 cursor-pointer shrink-0"
+                        >
+                        <label for="termsCheckbox" class="text-sm text-slate-600 leading-relaxed cursor-pointer">
+                            I have read and agree to the
+                            <button
+                                type="button"
+                                id="openTermsBtn"
+                                class="font-semibold text-indigo-600 hover:text-indigo-700 underline underline-offset-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 rounded px-0.5"
+                            >
+                                Event Terms and Conditions
+                            </button>
+                            and code of conduct for TechNova 2026. <span class="text-rose-600">*</span>
+                        </label>
+                    </div>
+                    <p id="termsError" class="hidden mt-1.5 ml-7 text-xs text-rose-600 font-medium"></p>
+                </div>
+
+                <!-- Section 4: Submit and Reset Buttons -->
+                <div class="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-3 pt-4 border-t border-slate-100">
+                    <button
+                        type="reset"
+                        id="resetBtn"
+                        class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus:ring-4 focus:ring-slate-200 active:scale-[0.99]"
+                    >
+                        Reset Form
+                    </button>
+                    <button
+                        type="submit"
+                        id="submitBtn"
+                        class="w-full sm:w-auto px-8 py-3 rounded-xl bg-indigo-600 text-sm font-semibold text-white shadow-md shadow-indigo-600/20 transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/30 active:scale-[0.99] inline-flex items-center justify-center gap-2"
+                    >
+                        <span>Complete Registration</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Confirmation Summary Card (Hidden until valid submission) -->
+        <section id="confirmationSection" class="hidden bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8">
+            <div class="text-center pb-6 border-b border-slate-100">
+                <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+                    <svg class="h-8 w-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-extrabold text-slate-900">Registration Confirmed!</h2>
+                <p class="text-sm text-slate-500 mt-1">We're excited to see you at TechNova 2026. Save your Registration ID below.</p>
+
+                <!-- Registration ID Pill -->
+                <div class="mt-5 inline-flex items-center gap-3 rounded-xl bg-indigo-50 border border-indigo-200/80 px-4 py-2.5">
+                    <div class="text-left">
+                        <span class="block text-[11px] font-semibold uppercase tracking-wider text-indigo-500">Registration ID</span>
+                        <span id="summaryRegId" class="font-mono text-base font-bold text-indigo-900">TN26-0000</span>
+                    </div>
+                    <button
+                        type="button"
+                        id="copyIdBtn"
+                        class="rounded-lg bg-white px-3 py-1.5 text-xs font-semibold text-indigo-700 border border-indigo-200 shadow-sm transition hover:bg-indigo-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    >
+                        Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submitted Details Grid -->
+            <div class="py-6">
+                <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-4">Participant Summary</h3>
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                    <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
+                        <dt class="text-xs font-medium text-slate-500">Full Name</dt>
+                        <dd id="summaryName" class="mt-1 font-semibold text-slate-900 break-words"></dd>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
+                        <dt class="text-xs font-medium text-slate-500">Email Address</dt>
+                        <dd id="summaryEmail" class="mt-1 font-semibold text-slate-900 break-all"></dd>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
+                        <dt class="text-xs font-medium text-slate-500">Phone Number</dt>
+                        <dd id="summaryPhone" class="mt-1 font-semibold text-slate-900"></dd>
+                    </div>
+                    <div class="rounded-xl bg-slate-50 p-3.5 border border-slate-100">
+                        <dt class="text-xs font-medium text-slate-500">Date of Birth</dt>
+                        <dd id="summaryDob" class="mt-1 font-semibold text-slate-900"></dd>
+                    </div>
+                    <div class="sm:col-span-2 rounded-xl bg-indigo-50/60 p-3.5 border border-indigo-100">
+                        <dt class="text-xs font-medium text-indigo-600">Selected Event Category</dt>
+                        <dd id="summaryCategory" class="mt-1 font-bold text-indigo-950"></dd>
+                    </div>
+                </dl>
+            </div>
+
+            <!-- Action Button to Register Another Participant -->
+            <div class="pt-4 border-t border-slate-100 flex justify-center">
+                <button
+                    type="button"
+                    id="registerAnotherBtn"
+                    class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800 focus:outline-none focus:ring-4 focus:ring-slate-300"
+                >
+                    Register Another Participant
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-6 px-4 text-xs text-slate-400">
+        &copy; 2026 TechNova Organizing Committee &bull; All rights reserved.
+    </footer>
+
+    <!-- Terms & Conditions Modal -->
+    <div
+        id="termsModal"
+        class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="termsModalTitle"
+    >
+        <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-lg w-full max-h-[85vh] flex flex-col overflow-hidden">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100">
+                <h3 id="termsModalTitle" class="text-lg font-bold text-slate-900">Event Terms &amp; Conditions</h3>
+                <button
+                    type="button"
+                    id="closeTermsModalBtn"
+                    aria-label="Close modal"
+                    class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="px-6 py-5 overflow-y-auto text-sm text-slate-600 space-y-3.5 leading-relaxed">
+                <p><strong>1. Eligibility:</strong> TechNova 2026 is open to all currently enrolled college and university students. A valid student ID card must be presented at the campus check-in desk.</p>
+                <p><strong>2. Code of Conduct:</strong> All participants are expected to uphold respectful, inclusive, and ethical behavior throughout the event. Harassment, plagiarism, or tampering with other teams' projects will result in immediate disqualification.</p>
+                <p><strong>3. Equipment &amp; Safety:</strong> Participants in Coding, Robotics, and Design tracks should bring their own laptops and chargers. Hardware teams must comply with lab safety guidelines during testing.</p>
+                <p><strong>4. Photography &amp; Media:</strong> By registering, you consent to event photography and videography being used for official college highlights and promotional material.</p>
+                <p><strong>5. Organizer Rights:</strong> The TechNova 2026 committee reserves the right to adjust schedules, venues, or event rules if unforeseen circumstances arise.</p>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex justify-end gap-3">
+                <button
+                    type="button"
+                    id="cancelTermsBtn"
+                    class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-300"
+                >
+                    Close
+                </button>
+                <button
+                    type="button"
+                    id="acceptTermsModalBtn"
+                    class="px-5 py-2 rounded-xl bg-indigo-600 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                >
+                    I Agree
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Logic -->
+    <script>
+        (function () {
+            'use strict';
+
+            // DOM Elements
+            const form = document.getElementById('registrationForm');
+            const registrationSection = document.getElementById('registrationSection');
+            const confirmationSection = document.getElementById('confirmationSection');
+
+            // Form inputs
+            const fullNameInput = document.getElementById('fullName');
+            const emailInput = document.getElementById('email');
+            const phoneInput = document.getElementById('phone');
+            const dobInput = document.getElementById('dob');
+            const termsCheckbox = document.getElementById('termsCheckbox');
+            const categoryInputs = document.querySelectorAll('input[name="eventCategory"]');
+
+            // Error message elements
+            const errors = {
+                fullName: document.getElementById('fullNameError'),
+                email: document.getElementById('emailError'),
+                phone: document.getElementById('phoneError'),
+                dob: document.getElementById('dobError'),
+                category: document.getElementById('categoryError'),
+                terms: document.getElementById('termsError')
+            };
+
+            // Alert banner elements
+            const formAlert = document.getElementById('formAlert');
+            const formAlertIcon = document.getElementById('formAlertIcon');
+            const formAlertText = document.getElementById('formAlertText');
+
+            // Modal elements
+            const termsModal = document.getElementById('termsModal');
+            const openTermsBtn = document.getElementById('openTermsBtn');
+            const closeTermsModalBtn = document.getElementById('closeTermsModalBtn');
+            const cancelTermsBtn = document.getElementById('cancelTermsBtn');
+            const acceptTermsModalBtn = document.getElementById('acceptTermsModalBtn');
+
+            // Confirmation elements
+            const summaryRegId = document.getElementById('summaryRegId');
+            const summaryName = document.getElementById('summaryName');
+            const summaryEmail = document.getElementById('summaryEmail');
+            const summaryPhone = document.getElementById('summaryPhone');
+            const summaryDob = document.getElementById('summaryDob');
+            const summaryCategory = document.getElementById('summaryCategory');
+            const copyIdBtn = document.getElementById('copyIdBtn');
+            const registerAnotherBtn = document.getElementById('registerAnotherBtn');
+
+            /**
+             * Displays or hides an inline error message for a specific field.
+             */
+            function setFieldError(inputEl, errorEl, message) {
+                if (!errorEl) return;
+                if (message) {
+                    errorEl.textContent = message;
+                    errorEl.classList.remove('hidden');
+                    if (inputEl) {
+                        inputEl.classList.add('border-rose-500', 'focus:border-rose-500', 'focus:ring-rose-500/15');
+                        inputEl.classList.remove('border-slate-300', 'focus:border-indigo-500', 'focus:ring-indigo-500/15');
+                        inputEl.setAttribute('aria-invalid', 'true');
+                    }
+                } else {
+                    errorEl.textContent = '';
+                    errorEl.classList.add('hidden');
+                    if (inputEl) {
+                        inputEl.classList.remove('border-rose-500', 'focus:border-rose-500', 'focus:ring-rose-500/15');
+                        inputEl.classList.add('border-slate-300', 'focus:border-indigo-500', 'focus:ring-indigo-500/15');
+                        inputEl.removeAttribute('aria-invalid');
+                    }
+                }
+            }
+
+            /**
+             * Displays a top-level alert message inside the form card.
+             */
+            function showFormAlert(message, type = 'error') {
+                formAlert.classList.remove('hidden', 'bg-rose-50', 'border-rose-200', 'text-rose-800', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                if (type === 'error') {
+                    formAlert.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-800');
+                    formAlertIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>';
+                } else {
+                    formAlert.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-800');
+                    formAlertIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>';
+                }
+                formAlertText.textContent = message;
+            }
+
+            function hideFormAlert() {
+                formAlert.classList.add('hidden');
+            }
+
+            /**
+             * Validates all form fields using HTML5 Constraint Validation API
+             * paired with friendly custom messages.
+             */
+            function validateForm() {
+                let isValid = true;
+                let firstInvalidEl = null;
+
+                // 1. Full Name
+                if (!fullNameInput.value.trim()) {
+                    setFieldError(fullNameInput, errors.fullName, 'Please enter your full name.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || fullNameInput;
+                } else if (fullNameInput.validity.tooShort) {
+                    setFieldError(fullNameInput, errors.fullName, 'Name must be at least 2 characters long.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || fullNameInput;
+                } else {
+                    setFieldError(fullNameInput, errors.fullName, '');
+                }
+
+                // 2. Email
+                if (!emailInput.value.trim()) {
+                    setFieldError(emailInput, errors.email, 'Please enter your email address.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || emailInput;
+                } else if (!emailInput.checkValidity()) {
+                    setFieldError(emailInput, errors.email, 'Please enter a valid email address (e.g., name@college.edu).');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || emailInput;
+                } else {
+                    setFieldError(emailInput, errors.email, '');
+                }
+
+                // 3. Phone Number
+                if (!phoneInput.value.trim()) {
+                    setFieldError(phoneInput, errors.phone, 'Please enter your phone number.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || phoneInput;
+                } else if (!phoneInput.checkValidity()) {
+                    setFieldError(phoneInput, errors.phone, 'Enter a valid 10-digit phone number (optional country code, e.g., +91 9876543210).');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || phoneInput;
+                } else {
+                    setFieldError(phoneInput, errors.phone, '');
+                }
+
+                // 4. Date of Birth
+                if (!dobInput.value) {
+                    setFieldError(dobInput, errors.dob, 'Please select your date of birth.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || dobInput;
+                } else if (!dobInput.checkValidity()) {
+                    setFieldError(dobInput, errors.dob, 'Please enter a valid date of birth (on or before 2012-12-31).');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || dobInput;
+                } else {
+                    setFieldError(dobInput, errors.dob, '');
+                }
+
+                // 5. Event Category (Radio group)
+                const selectedCategory = document.querySelector('input[name="eventCategory"]:checked');
+                if (!selectedCategory) {
+                    setFieldError(null, errors.category, 'Please select an event category to continue.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || categoryInputs[0];
+                } else {
+                    setFieldError(null, errors.category, '');
+                }
+
+                // 6. Terms & Conditions Checkbox
+                if (!termsCheckbox.checked) {
+                    setFieldError(null, errors.terms, 'You must accept the Event Terms and Conditions.');
+                    isValid = false;
+                    firstInvalidEl = firstInvalidEl || termsCheckbox;
+                } else {
+                    setFieldError(null, errors.terms, '');
+                }
+
+                if (!isValid && firstInvalidEl) {
+                    showFormAlert('Please fix the highlighted fields below before submitting your registration.', 'error');
+                    firstInvalidEl.focus();
+                } else {
+                    hideFormAlert();
+                }
+
+                return isValid;
+            }
+
+            /**
+             * Clears all validation states and error messages.
+             */
+            function clearAllValidation() {
+                setFieldError(fullNameInput, errors.fullName, '');
+                setFieldError(emailInput, errors.email, '');
+                setFieldError(phoneInput, errors.phone, '');
+                setFieldError(dobInput, errors.dob, '');
+                setFieldError(null, errors.category, '');
+                setFieldError(null, errors.terms, '');
+                hideFormAlert();
+            }
+
+            /**
+             * Generates a readable random Registration ID (e.g., TN26-4829).
+             */
+            function generateRegistrationId() {
+                const randomNum = Math.floor(1000 + Math.random() * 9000);
+                return `TN26-${randomNum}`;
+            }
+
+            /**
+             * Formats a YYYY-MM-DD date string into a friendly readable date.
+             */
+            function formatDisplayDate(dateStr) {
+                try {
+                    const parts = dateStr.split('-');
+                    if (parts.length !== 3) return dateStr;
+                    const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+                    return dateObj.toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                    });
+                } catch (e) {
+                    return dateStr;
+                }
+            }
+
+            // Live clearing of field errors as user interacts
+            fullNameInput.addEventListener('input', () => setFieldError(fullNameInput, errors.fullName, ''));
+            emailInput.addEventListener('input', () => setFieldError(emailInput, errors.email, ''));
+            phoneInput.addEventListener('input', () => setFieldError(phoneInput, errors.phone, ''));
+            dobInput.addEventListener('change', () => setFieldError(dobInput, errors.dob, ''));
+            termsCheckbox.addEventListener('change', () => setFieldError(null, errors.terms, ''));
+            categoryInputs.forEach(radio => {
+                radio.addEventListener('change', () => setFieldError(null, errors.category, ''));
+            });
+
+            // Handle Form Submission
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                try {
+                    if (!validateForm()) {
+                        return;
+                    }
+
+                    const selectedCategory = document.querySelector('input[name="eventCategory"]:checked').value;
+                    const regId = generateRegistrationId();
+
+                    // Populate confirmation summary
+                    summaryRegId.textContent = regId;
+                    summaryName.textContent = fullNameInput.value.trim();
+                    summaryEmail.textContent = emailInput.value.trim();
+                    summaryPhone.textContent = phoneInput.value.trim();
+                    summaryDob.textContent = formatDisplayDate(dobInput.value);
+                    summaryCategory.textContent = selectedCategory;
+
+                    // Toggle views
+                    registrationSection.classList.add('hidden');
+                    confirmationSection.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } catch (err) {
+                    showFormAlert('An unexpected error occurred while processing your registration. Please try again.', 'error');
+                }
+            });
+
+            // Handle Form Reset
+            form.addEventListener('reset', function () {
+                // Allow native reset to clear inputs, then clear custom validation states
+                setTimeout(() => {
+                    clearAllValidation();
+                }, 0);
+            });
+
+            // Register Another Participant
+            registerAnotherBtn.addEventListener('click', function () {
+                form.reset();
+                clearAllValidation();
+                confirmationSection.classList.add('hidden');
+                registrationSection.classList.remove('hidden');
+                fullNameInput.focus();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // Copy Registration ID to clipboard (iframe-safe using execCommand)
+            copyIdBtn.addEventListener('click', function () {
+                try {
+                    const tempInput = document.createElement('textarea');
+                    tempInput.value = summaryRegId.textContent;
+                    tempInput.style.position = 'fixed';
+                    tempInput.style.opacity = '0';
+                    document.body.appendChild(tempInput);
+                    tempInput.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(tempInput);
+
+                    const originalText = copyIdBtn.textContent;
+                    copyIdBtn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyIdBtn.textContent = originalText;
+                    }, 2000);
+                } catch (err) {
+                    // Fallback silently if copy is blocked
+                }
+            });
+
+            // Terms & Conditions Modal Controls
+            function openModal() {
+                termsModal.classList.remove('hidden');
+                document.body.classList.add('overflow-hidden');
+                closeTermsModalBtn.focus();
+            }
+
+            function closeModal() {
+                termsModal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+                openTermsBtn.focus();
+            }
+
+            openTermsBtn.addEventListener('click', openModal);
+            closeTermsModalBtn.addEventListener('click', closeModal);
+            cancelTermsBtn.addEventListener('click', closeModal);
+
+            acceptTermsModalBtn.addEventListener('click', function () {
+                termsCheckbox.checked = true;
+                setFieldError(null, errors.terms, '');
+                closeModal();
+            });
+
+            // Close modal when clicking backdrop
+            termsModal.addEventListener('click', function (event) {
+                if (event.target === termsModal) {
+                    closeModal();
+                }
+            });
+
+            // Close modal on Escape key
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !termsModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
